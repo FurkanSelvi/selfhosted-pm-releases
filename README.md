@@ -15,7 +15,25 @@ _Releases and installation guides for selfhosted-pm, a self-hosted project and t
 | `*.minisig`                                            | İnternetsiz paket imzaları (minisign)                                |
 | `SHA256SUMS-<sürüm>`                                   | Dosya özetleri                                                       |
 
-İmajlar: `ghcr.io/furkanselvi/selfhosted-pm/app` ve `ghcr.io/furkanselvi/selfhosted-pm/proxy` (cosign ile imzalı; doğrulama: [güvenli kurulum](docs/guvenli-kurulum.md)).
+İmajlar: `ghcr.io/furkanselvi/selfhosted-pm/app` ve `ghcr.io/furkanselvi/selfhosted-pm/proxy` (cosign ile imzalı; doğrulama: güvenli kurulum).
+
+### İmza doğrulama
+
+Sürüm dosyaları bu açık anahtarla imzalıdır (minisign, anahtar kimliği `5E46505BA87B9DE0`):
+
+```text
+RWTgnXuoW1BGXrukG9vvuXwKgQL26TxWD0jUlYsmHlQrspwbYhzBw8aq
+```
+
+```bash
+minisign -Vm pm-<sürüm>-installer.tar.gz -P RWTgnXuoW1BGXrukG9vvuXwKgQL26TxWD0jUlYsmHlQrspwbYhzBw8aq
+```
+
+İnternetsiz kurulumda anahtarı verirseniz `install.sh` imaj paketinin imzasını kendisi doğrular ve `pmctl update --bundle` için saklar:
+
+```bash
+sudo PM_MINISIGN_PUBKEY=RWTgnXuoW1BGXrukG9vvuXwKgQL26TxWD0jUlYsmHlQrspwbYhzBw8aq ./install.sh --bundle pm-<sürüm>-amd64.tar.zst
+```
 
 ## Kurulum
 
@@ -26,16 +44,10 @@ tar xzf pm-<sürüm>-installer.tar.gz && cd pm-<sürüm>
 sudo ./install.sh
 ```
 
-Ayrıntılar: [kurulum kılavuzu](docs/kurulum.md).
+Ayrıntılar: kurulum kılavuzu.
 
 ## Belgeler
 
-- [Kurulum](docs/kurulum.md)
-- [Güvenli kurulum](docs/guvenli-kurulum.md)
-- [Yönetici kılavuzu](docs/yonetici-kilavuzu.md)
-- [Yedekleme, geri yükleme ve güncelleme](docs/yedekleme-geri-yukleme.md)
-- [Sorun giderme](docs/sorun-giderme.md)
-- [Sürüm notları](CHANGELOG.md)
 
 ## Güncelleme
 
@@ -47,4 +59,4 @@ Güncelleme önce şifreli bir yedek alır ve yeni sürüm sağlıklı açılmaz
 
 ## Güvenlik
 
-Güvenlik açıklarını herkese açık issue olarak değil, [özel bildirim formuyla](https://github.com/FurkanSelvi/selfhosted-pm-releases/security/advisories/new) bildirin. Ayrıntılar: [SECURITY.md](SECURITY.md).
+Güvenlik açıklarını herkese açık issue olarak değil, [özel bildirim formuyla](https://github.com/FurkanSelvi/selfhosted-pm-releases/security/advisories/new) bildirin. Ayrıntılar: SECURITY.md.
