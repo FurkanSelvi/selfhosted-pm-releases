@@ -15,7 +15,7 @@ _Releases and installation guides for selfhosted-pm, a self-hosted project and t
 | `*.minisig`                                            | İnternetsiz paket imzaları (minisign)                                |
 | `SHA256SUMS-<sürüm>`                                   | Dosya özetleri                                                       |
 
-İmajlar: `ghcr.io/furkanselvi/selfhosted-pm/app` ve `ghcr.io/furkanselvi/selfhosted-pm/proxy` (cosign ile imzalı; doğrulama: güvenli kurulum).
+İmajlar: `ghcr.io/furkanselvi/selfhosted-pm/app` ve `ghcr.io/furkanselvi/selfhosted-pm/proxy` (cosign ile imzalı; doğrulama: [güvenli kurulum](docs/guvenli-kurulum.md)).
 
 ### İmza doğrulama
 
@@ -44,10 +44,17 @@ tar xzf pm-<sürüm>-installer.tar.gz && cd pm-<sürüm>
 sudo ./install.sh
 ```
 
-Ayrıntılar: kurulum kılavuzu.
+Ayrıntılar: [kurulum kılavuzu](docs/kurulum.md).
 
 ## Belgeler
 
+- [Kurulum](docs/kurulum.md)
+- [İnternetsiz kurulum (Debian)](docs/kurulum-internetsiz.md)
+- [Güvenli kurulum](docs/guvenli-kurulum.md)
+- [Yönetici kılavuzu](docs/yonetici-kilavuzu.md)
+- [Yedekleme, geri yükleme ve güncelleme](docs/yedekleme-geri-yukleme.md)
+- [Sorun giderme](docs/sorun-giderme.md)
+- [Sürüm notları](CHANGELOG.md)
 
 ## Güncelleme
 
@@ -59,4 +66,4 @@ Güncelleme önce şifreli bir yedek alır ve yeni sürüm sağlıklı açılmaz
 
 ## Güvenlik
 
-Güvenlik açıklarını herkese açık issue olarak değil, [özel bildirim formuyla](https://github.com/FurkanSelvi/selfhosted-pm-releases/security/advisories/new) bildirin. Ayrıntılar: SECURITY.md.
+Güvenlik açıklarını herkese açık issue olarak değil, [özel bildirim formuyla](https://github.com/FurkanSelvi/selfhosted-pm-releases/security/advisories/new) bildirin. Ayrıntılar: [SECURITY.md](SECURITY.md).

@@ -43,6 +43,9 @@ sudo ./pmctl doctor
 | Kurulum bağlantısının süresi doldu | `sudo ./pmctl setup-token` (yalnızca kurulum bitmeden) |
 | Davet e-postası gelmiyor | *E-posta → Gönderim kaydı* ekranında hataya bakın, **Yeniden dene**. SMTP yoksa davet bağlantısını ekrandan kopyalayıp iletin |
 | Şifre "kolay tahmin edilir" diye reddediliyor | Yaygın şifreler, klavye dizileri ve kişinin adı/e-postasıyla kurulan şifreler kabul edilmez. Birkaç kelimelik bir parola önerin |
+| Telefonunu kaybetti, iki adımlı doğrulama kodu giremiyor | Önce kurtarma kodlarından biriyle girsin (*Telefonum yanımda değil*). Kod kalmadıysa Owner, kişinin sayfasında **İki adımlı doğrulama → Sıfırla**'ya basar. Owner'ın kendisiyse: `sudo ./pmctl reset-2fa <e-posta>` |
+| Doğru kod "hatalı" diyor | Telefonun saati kaymış olabilir (±30 saniye tolerans var). Telefonda otomatik saati açın. Aynı kod ikinci kez kabul edilmez; bir sonrakini bekleyin |
+| Owner/Admin her sayfada "İki adımlı doğrulama gerekli" görüyor | *Ayarlar → Güvenlik*'te zorunluluk açık. Ekrandaki **Kuruluma başla** ile kurulur |
 | İşlem şifrenizi yeniden soruyor | Kritik işlemler için 15 dakikalık yeniden doğrulama; beklenen davranış |
 
 ## E-posta

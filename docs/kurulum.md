@@ -81,7 +81,7 @@ sudo ./install.sh --dir /opt/pm --url https://pm.sirket.com --tls external --tru
 Diğer seçenekler:
 - `--database-url postgres://…`: kendi PostgreSQL 16 sunucunuz (paketteki veritabanı başlatılmaz).
 - `--license dosya.lic`: lisans; verilmezse değerlendirme modu (5 kişi).
-- `--bundle pm-<sürüm>-<mimari>.tar.zst`: internetsiz kurulum. `PM_MINISIGN_PUBKEY` tanımlıysa imza doğrulanır ve sonraki `pmctl update --bundle` için saklanır: `sudo PM_MINISIGN_PUBKEY=RWTgnXuoW1BGXrukG9vvuXwKgQL26TxWD0jUlYsmHlQrspwbYhzBw8aq ./install.sh --bundle …` (sunucuda `minisign` kurulu olmalı).
+- `--bundle pm-<sürüm>-<mimari>.tar.zst`: internetsiz kurulum (Debian için adım adım: [internetsiz kurulum](kurulum-internetsiz.md)). `PM_MINISIGN_PUBKEY` tanımlıysa imza doğrulanır ve sonraki `pmctl update --bundle` için saklanır: `sudo PM_MINISIGN_PUBKEY=RWTgnXuoW1BGXrukG9vvuXwKgQL26TxWD0jUlYsmHlQrspwbYhzBw8aq ./install.sh --bundle …` (sunucuda `minisign` kurulu olmalı).
 - `--yes`: uyarıları onaylar.
 
 Betik `/opt/pm` altında `compose.yaml`, `pmctl`, `.env` (izin 600, gizli anahtarlar otomatik üretilir) ve `data/` dizinini oluşturur, uygulamayı başlatır ve **kurulum bağlantısını** yazdırır.

@@ -44,6 +44,8 @@ Kritik işlemler (rol değişikliği, anonimleştirme, SMTP, yedekleme anahtarı
 - 10 hatalı denemeden sonra hesabı 15 dakika kilitler.
 - Kullanıcı başına dakikada 600 API isteği ve 60 dosya yükleme sınırı uygular.
 
+**İki adımlı doğrulama:** her kişi *Profil → İki adımlı doğrulama* bölümünden açar (Google Authenticator, Microsoft Authenticator, 1Password, Bitwarden gibi bir uygulamayla QR kodu tarar; 10 kurtarma kodu alır). *Ayarlar → Güvenlik*'te "Owner ve Admin için zorunlu" açılırsa bu roller kurmadan devam edemez; ayarı açmadan önce kendi doğrulamanızı kurun. Telefonunu kaybeden ve kurtarma kodu kalmayan bir kişinin doğrulamasını Owner, kişinin sayfasındaki **Sıfırla** ile kapatır. Owner'ın kendisi için sunucuda `pmctl reset-2fa <e-posta>` kullanılır.
+
 Ayrıntılı kontrol listesi: ASVS L2.
 
 ## 5. Denetim ve izleme
@@ -68,6 +70,7 @@ Ayrıntılı kontrol listesi: ASVS L2.
 | `setup-token` | Yeni kurulum bağlantısı (kurulum bitmeden) |
 | `owner-recovery <e-posta>` | Owner için şifre sıfırlama bağlantısı |
 | `promote-owner <e-posta>` | Bir kullanıcıyı Owner yapar (Owner erişimi kaybolduysa) |
+| `reset-2fa <e-posta>` | Kişinin iki adımlı doğrulamasını kapatır, oturumlarını sonlandırır |
 | `license show`, `license install <dosya>` | Lisans |
 | `backup`, `backup list`, `backup verify <dosya> [--key <anahtar>]` | Yedekleme |
 | `restore <dosya> --key <anahtar>` | Geri yükleme (tüm veriyi değiştirir) |

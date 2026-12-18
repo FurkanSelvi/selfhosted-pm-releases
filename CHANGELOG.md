@@ -45,11 +45,12 @@ Biçim: her sürüm `## [X.Y.Z] – YYYY-AA-GG` başlığıyla başlar; yayın i
 - Docker Compose ile tek dizinde kurulum (`install.sh`), beş TLS modu (Let's Encrypt, DNS doğrulama, kendi CA'sı, özel sertifika, dış proxy).
 - `pmctl`: başlatma/durdurma, şifreli yedek ve geri yükleme, güncelleme (otomatik geri dönüşlü), elle geri alma, bakım modu, gizli anahtar yenileme, tanılama, `doctor`.
 - Güncelleme, yeni sürümün `compose.yaml` ve `pmctl` dosyalarını da getirir; geri almada eskileri döner.
-- İnternetsiz kurulum için imzalı paket.
+- İnternetsiz kurulum için imzalı paket; Debian 12 / 13 için adım adım [internetsiz kurulum](docs/kurulum-internetsiz.md) rehberi. Sunucuda `zstd` aracı gerekmez.
 - Paketle gelen veritabanında uygulama süper kullanıcı olmayan bir rolle bağlanır; denetim kaydı uygulama tarafından değiştirilemez.
 
 ### Güvenlik
 
+- İki adımlı doğrulama (TOTP): kurulum QR kodla, 10 tek kullanımlık kurtarma kodu, yönetici onayında da kod istenir. Owner ve Admin için zorunlu kılınabilir; Owner başkasınınkini panelden, sunucu `pmctl reset-2fa` ile sıfırlar.
 - Kapsamlı güvenlik denetimi: 48 bulgu, kritik yok; 40'ı düzeltildi, 8'i süreli kabul edilen risk.
 - CI'da gizli bilgi, statik analiz, bağımlılık ve imaj taramaları.
 - Güvenlik açığı bildirimi: [SECURITY.md](SECURITY.md).
@@ -57,6 +58,5 @@ Biçim: her sürüm `## [X.Y.Z] – YYYY-AA-GG` başlığıyla başlar; yayın i
 ### Bilinen sınırlar
 
 - Mobil uygulama yok (web uygulaması mobil tarayıcıda ve PWA olarak çalışır).
-- İki aşamalı giriş (2FA) yok; v1.1'de planlı.
 - Task'ın tek atananı vardır.
 - Asana, ClickUp ve monday.com içe aktarması gerçek dışa aktarma dosyasıyla doğrulanmadı (beta).
