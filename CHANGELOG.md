@@ -2,8 +2,6 @@
 
 Biçim: her sürüm `## [X.Y.Z] – YYYY-AA-GG` başlığıyla başlar; yayın iş akışı (`.github/workflows/release.yml`) GitHub sürüm notlarını bu bölümden alır. Sürüm numaraları [SemVer](https://semver.org/lang/tr/)'e uyar; major sürüm atlanamaz (D37).
 
-## [Yayımlanmamış]
-
 ## [1.0.0] – YYYY-AA-GG
 
 İlk kararlı sürüm.
@@ -39,6 +37,21 @@ Biçim: her sürüm `## [X.Y.Z] – YYYY-AA-GG` başlığıyla başlar; yayın i
   seç; ekler dahil okunur. Varsayılan kapalı, yönetici açar. Yalnız okuma isteği gönderilir; token şifreli saklanır,
   30 gün kullanılmazsa silinir.
 - Dışa aktarma: CSV, Excel ve dosyalarıyla birlikte proje paketi (başka bir sunucuya taşımak için).
+
+### Raporlama
+
+- Metrikler: açık, devam eden, incelemede, engelli, geciken, bugün ve bu hafta bitecek, atanmamış, oluşturulan, tamamlanan, tamamlanma oranı, zamanında tamamlanan, tamamlanma süresi (medyan, ortalama, dağılım) ve yeniden açılan task'lar; önceki dönemle karşılaştırma.
+- Her sayı tıklanabilir: arkasındaki task'lar aynı filtrelerle açılır, satırdan task paneline geçilir. Listedeki task sayısı karttaki sayıyla aynıdır.
+- Projeler arası tablo ve otomatik **proje sağlığı** (Yolunda, Riskli, Yolunda değil, Tamamlandı, Bilinmiyor); tetiklenen kural gösterilir.
+- Filtreler (proje, sorumlu, ekip, öncelik, durum türü, alt task'lar, arşiv projeler) ve dönem seçimi; seçimler adres çubuğunda saklanır, bağlantı paylaşılabilir (her kişi kendi yetkisiyle görür).
+- CSV ve XLSX dışa aktarma (en fazla 50.000 satır, denetim kaydına yazılır) ve yazdırarak PDF; çıktıda dönem, filtreler ve metrik tanımları yer alır. Her grafiğin tablo görünümü vardır.
+- **Admin Raporları** (`reports.view_all`): üyesi olunmayan özel projeler dahil tüm projeler; erişim denetim kaydına yazılır.
+- Durumlara **rapor rolü** (İnceleme, Engelli, İptal): yalnız raporlardaki grubu belirler, iş akışını değiştirmez.
+- Raporlar task'ların durum geçmişine dayanır. Güncellemeden sonra eski task'ların geçmişi arka planda activity kayıtlarından kurulur (200.000 task ≈ 2,5 dk); ilerleme _Yönetim → Sistem → Raporlama_ ekranında görünür. `reports:verify` komutu geçmişi doğrular ve onarır ([yönetici kılavuzu §8](docs/yonetici-kilavuzu.md#8-raporlama)).
+- İçe aktarılan ve tamamlanma tarihi kaynakta olmayan task'lar sayımlara girer, süre metriklerine girmez; rapor bunu uyarıyla belirtir.
+- Veritabanı: `0013_reporting_history` (durum geçmişi tablosu ve tetikleyicisi, `statuses.report_role`) ve `0014_activity_order` (activity yazma sırası). İkisi de yalnız ekleme yapar.
+- Yetki: `reports.view_all` (varsayılan Owner ve Admin).
+- Rapor sorguları sunucuyu korumak için sınırlıdır: sorgu başına 8 sn, kişi başına 4 ve sunucu genelinde 4 eşzamanlı sorgu, en fazla 2 yıllık aralık.
 
 ### Kurulum ve işletim
 

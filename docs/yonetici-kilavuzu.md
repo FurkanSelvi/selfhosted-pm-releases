@@ -80,3 +80,34 @@ Ayrıntılı kontrol listesi: ASVS L2.
 | `doctor`, `diagnostics` | Kontroller, destek için maskeli tanılama paketi |
 
 Her komut `logs/ctl.log` dosyasına yazılır; uygulama tarafındaki etkileri denetim kaydına `cli` olarak düşer.
+
+## 8. Raporlama
+
+Kullanıcıların gördüğü raporlar: raporlar kılavuzu. Bu bölüm yöneticiye düşen kısmı anlatır.
+
+- **Admin Raporları** (*Çalışma → Raporlar*, sayfa başlığı "Admin Raporları"; `reports.view_all` yetkisi; varsayılan olarak Owner ve Admin): üyesi olmadığınız özel projeler dahil, çöpte olmayan tüm projelerin raporu. Sayfaya her giriş denetim kaydına `reports.admin_viewed` olarak yazılır (aynı kişi için 15 dakikada bir).
+- **Raporlama durumu** (*Sistem → Raporlama*, `system.health.view`): raporların dayandığı iş geçmişinin durumu.
+  - Raporlamayı getiren sürüme güncellendiğinde sunucu, eski task'ların geçmişini activity kayıtlarından arka planda kurar. Bu iş kaldığı yerden devam eder; güncelleme komutu onu beklemez. Ölçümde 200.000 task 2,5 dakikada tamamlandı (2 vCPU / 2 GB). Bitene kadar kullanıcılar geçmişe dayalı raporlarda "Geçmiş hâlâ hazırlanıyor" uyarısı görür.
+  - Ekran ayrıca analitik verilerin hangi tarihten beri tutulduğunu, kısmi geçmişi olan (içe aktarılmış) task sayısını, tamamlanma tarihi tahmini olan task'ları ve rapor önbelleğinin durumunu gösterir.
+- **Durumların rapor rolü**: proje yöneticisi her durum için "İnceleme", "Engelli" veya "İptal" rolünü seçer (`projects.manage_settings`). Bu yalnız raporlardaki grubu belirler, iş akışını değiştirmez. Seçilmeyen durumlar türlerine göre sayılır (yapılacak, devam ediyor, tamamlandı).
+- **Dışa aktarma**: rapor CSV/XLSX indirmeleri denetim kaydına `export.report` olarak yazılır (metrik, filtreler, satır sayısı; task başlıkları kayda girmez).
+- **Sınırlar** (sunucuyu korur):
+
+  | Sınır | Değer |
+  |---|---|
+  | Tek sorgu süresi | 8 sn; aşılırsa kullanıcı "Rapor çok uzun sürdü" görür |
+  | Eşzamanlı rapor sorgusu | kişi başına 4, sunucu genelinde 4 (diğer istekler için veritabanı bağlantısı kalsın diye); boş yer 5 sn beklenir |
+  | Tarih aralığı | en fazla 2 yıl |
+  | Bir grafikteki grup/kova | en fazla 400 |
+  | Bir dışa aktarmadaki satır | en fazla 50.000 |
+  | Önbellek | kişi başına, 60 sn |
+
+- **Geçmişi doğrulama**: bir şüphe olursa (ör. veritabanına elle müdahaleden sonra) her task'ın geçmişi activity kayıtlarından yeniden kurulup karşılaştırılabilir:
+
+  ```bash
+  cd /opt/pm && sudo docker compose exec -T app node dist/cli/index.js reports:verify
+  # farkları onarmak için: ... reports:verify --repair yes
+  ```
+
+  200.000 task'ta yaklaşık 10 saniye sürer. Fark bulunursa `--repair yes` ile onarılır.
+- **Lisans**: temel raporlar (proje Raporlar sekmesi, kişisel rapor, gecikenler, iş yükü, Admin Raporları) her kurulumda açıktır.
